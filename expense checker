@@ -1,0 +1,27 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(MaterialApp(home: ExpenseApp()));
+
+class ExpenseApp extends StatefulWidget {
+  @override
+  State<ExpenseApp> createState() => _ExpenseAppState();
+}
+
+class _ExpenseAppState extends State<ExpenseApp> {
+  final name = TextEditingController(), amount = TextEditingController();
+  final expenses = <Map<String, String>>[];
+
+  @override
+  Widget build(BuildContext c) => Scaffold(
+        appBar: AppBar(title: Text("Expense Tracker")),
+        body: Column(children: [
+          TextField(controller: name, decoration: InputDecoration(labelText: "Expense Name")),
+          TextField(controller: amount, decoration: InputDecoration(labelText: "Amount")),
+          ElevatedButton(
+              onPressed: () => setState(() => expenses.add({'name': name.text, 'amt': amount.text})),
+              child: Text("Add")),
+          Expanded(
+              child: ListView(children: expenses.map((e) => Text("${e['name']}: ₹${e['amt']}")).toList()))
+        ]),
+      );
+}
